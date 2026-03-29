@@ -5,6 +5,8 @@ TSWLatexianTemp_*
 *.synctex.*
 *.fdb_latexmk
 *.fls
+*.xdv
 .tags
 .DS_Store
 shingles-cv-publist.pdf
+*.dvi
