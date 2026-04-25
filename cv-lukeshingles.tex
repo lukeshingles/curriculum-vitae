@@ -44,35 +44,37 @@
 {\bf GitHub} \> \href{https://github.com/lukeshingles}{github.com/lukeshingles}\\
 \end{tabbing}}
 
-% \section{Personal Statement}
-I am an experienced astrophysicist with expertise in developing and running Monte Carlo radiative transfer simulations for modelling the light curves and spectra of supernovae and kilonovae.
+\section{Summary}
+I build high-performance C++ systems for large-scale simulation, stochastic modelling, and optimisation. My work centres on developing parallel, performance-critical numerical code (ARTIS), along with Python tooling for data analysis, visualisation, and scalable data pipelines (artistools), plus specialised modelling components for complex physical processes.
 
-I became the lead developer of the ARTIS radiative transfer code in 2015, adding new capabilities for modelling conditions in the nebular phase of Type Ia supernovae, including solvers for non-LTE excitation and ionisation balance and collisions with fast (non-thermal) electrons. These features have enabled published work on Type Ia supernovae by other researchers and will continue to be important for future application to kilonovae.
+I focus on turning mathematically complex models into efficient, production-quality systems, with experience spanning HPC simulation, uncertainty modelling, and end-to-end workflows from compute to analysis and lightweight serving.
 
-Since beginning a postdoctoral position at GSI in 2021, I have adapted the ARTIS code for kilonovae with a generalised treatment of radioactive alpha and beta decays and a time-dependent treatment of particle thermalisation. This work and the associated publication (Shingles et al. 2023) have brought ARTIS to a leading position for performing physically accurate multi-dimensional radiative transfer calculations for kilonovae. Together with my collaborators at GSI, QUB, and the HEAVYMETAL group, this leadership will soon extend to kilonova modelling at late times (beyond one week) as new atomic data enables us to apply our non-LTE capabilities to produce accurate nebular spectra for neutron-star merger models.
+I have expertise in:
+\begin{itemize}
+  \item Leading development of numerically-intensive C++ code for complex stochastic simulations
+  \item Optimising performance of with multithread and multi-node parallelism
+  \item Statistics, differential equations, and linear algebra
+  \item Collaborative development with version control (Git), continuous integration, and automated testing
+  \item Mentoring and reviewing code from other developers to maintain high standards of code quality and performance
+  \item Developing tools to process and visualise large data sets to extract meaningful insights (Python with polars, pandas, and matplotlib)
+  \item Scientific research and publishing in peer-reviewed journals
+\end{itemize}
 
-As well as adding new capabilities to the code, I have significantly improved the performance of the ARTIS code (8.6x faster than pre-2015 code on GSI Virgo cluster) and reviewed code from other contributors. My implementations of automated testing and continuous integration have allowed for rapid collaborative development of new features while minimising the risk of breaking existing functionality.
+% I became the lead developer of the ARTIS radiative transfer code in 2015, adding new capabilities for modelling conditions in the nebular phase of Type Ia supernovae, including solvers for non-LTE excitation and ionisation balance and collisions with fast (non-thermal) electrons. These features have enabled published work on Type Ia supernovae by other researchers and will continue to be important for future application to kilonovae.
 
-I have developed new open-source Python packages to handle common analysis and plotting tasks for ARTIS users (artistools), and to convert atomic data from various sources into the formats required by ARTIS (artisatomic).
+% Since beginning a postdoctoral position at GSI in 2021, I have adapted the ARTIS code for kilonovae with a generalised treatment of radioactive alpha and beta decays and a time-dependent treatment of particle thermalisation. This work and the associated publication (Shingles et al. 2023) have brought ARTIS to a leading position for performing physically accurate multi-dimensional radiative transfer calculations for kilonovae. Together with my collaborators at GSI, QUB, and the HEAVYMETAL group, this leadership will soon extend to kilonova modelling at late times (beyond one week) as new atomic data enables us to apply our non-LTE capabilities to produce accurate nebular spectra for neutron-star merger models.
 
-I have a strong track record of obtaining scientific insights from computationally demanding theoretical work, having given many talks at professional conferences and institutes, and authoring well-cited articles in peer-reviewed journals. I have contributed as a co-investigator on successful research grants and HPC computing time proposals for international facilities, and been co-PI on two successful grants at the Jülich Supercomputing Centre (JSC).
+% As well as adding new capabilities to the code, I have significantly improved the performance of the ARTIS code (8.6x faster than pre-2015 code on GSI Virgo cluster) and reviewed code from other contributors. My implementations of automated testing and continuous integration have allowed for rapid collaborative development of new features while minimising the risk of breaking existing functionality.
 
-Within the School of Mathematics and Physics, I have volunteered as a Postdoctoral Representatives and a member of the Athena SWAN committee for gender equality. In these roles, I have organised social events to build connections between people in different research clusters, organised career information days with invited speakers, and supported efforts to improve diversity in STEM careers.
+% I have developed new open-source Python packages to handle common analysis and plotting tasks for ARTIS users (artistools), and to convert atomic data from various sources into the formats required by ARTIS (artisatomic).
 
-%Some of my research software engineering highlights include writing high-performance parallel code to numerically solve systems of differential equations (to model chemical enrichment of stellar clusters and high-energy particle interactions), using matrix-based methods for solving large systems of linear equations (to determine atomic level populations), and applying Monte Carlo techniques to simulate radiative transfer (light-matter interactions) in three dimensions. I have contributed to open source software used in research, and advocated for software engineering best-practices in collaborative projects.\\
+% I have a strong track record of obtaining scientific insights from computationally demanding theoretical work, having given many talks at professional conferences and institutes, and authoring well-cited articles in peer-reviewed journals. I have contributed as a co-investigator on successful research grants and HPC computing time proposals for international facilities, and been co-PI on two successful grants at the Jülich Supercomputing Centre (JSC).
+
+% Within the School of Mathematics and Physics, I have volunteered as a Postdoctoral Representatives and a member of the Athena SWAN committee for gender equality. In these roles, I have organised social events to build connections between people in different research clusters, organised career information days with invited speakers, and supported efforts to improve diversity in STEM careers.
 
 %I enjoy teaching and have chosen to gain experience tutoring and lecturing undergraduate physics, and co-supervised PhD, Master's, and Google Summer of Code students on a variety of projects in astrophysics and software development.\\
 %
 
-% I have expertise in:
-% \begin{itemize}
-%   \item Leading the development of numerically-intensive C++ code for 3D radiative transfer simulations
-%   \item Performance optimisation with multithreading and parallel algorithms (OpenMP and MPI)
-%   \item Collaborative development with version control (Git), continuous integration, and automated testing
-%   \item Scientific research and publishing in peer-reviewed journals
-%   \item Developing tools to process and visualise large data sets to extract meaningful insights (Python with polars, pandas, and matplotlib)
-%   \item Statistics, differential equations, and linear algebra (machine learning fundamentals)
-% \end{itemize}
 
 
 
@@ -99,7 +101,7 @@ Within the School of Mathematics and Physics, I have volunteered as a Postdoctor
 \item{Published refereed papers on radiative transfer, including a first-author paper in Astrophysical Journal Letters.}
 \item{Created the pynonthermal package for rapid prototyping of non-thermal particle distributions.}
 \item{Co-PI on two successful proposals for computing time on the JUWELS cluster at Juelich Supercomputing Centre (JSC).}
-\item{Modernised the ARTIS codebase, with optimisations resulting in a 7.15x performance improvement in classic-mode compared to pre-2015 code (measured Sim+2010 1.06Msun model development branch on June 5, 2025 versus 2014 code on 960 cores of GSI Virgo cluster)}
+\item{Modernised a large C++ simulation codebase (ARTIS), and delivered an 8.6x performance improvement on a 960 core HPC cluster.}
 \item{Trained other researchers in best practices for collaborative software development and testing.}
 \end{itemize-noindent}
 \textbf{Technologies:} C++, Python (Numpy/Polars/Pandas/Matplotlib), Rust, Git, OpenMP, MPI
@@ -116,9 +118,9 @@ Within the School of Mathematics and Physics, I have volunteered as a Postdoctor
 \item{Published two first-author refereed papers, presented at international conferences, and contributed publications, grant applications, and computing-time proposals.}
 \item{Supervised Masters and PhD student research projects.}
 \item{Volunteered as the Postdoctoral Representative for the School of Mathematics \& Physics and member of the ATHENA SWAN committee for gender equality.}
-\item{Built the \href{https://fallingstar-data.com/forcedphot/}{ATLAS Forced Photometry service}, which has over 1,830 registered users and 280 monthly active users.}
+\item{Built the \href{https://fallingstar-data.com/forcedphot/}{ATLAS Forced Photometry service}, which has over 2,300 registered users and 330 monthly active users.}
 \end{itemize-noindent}
-\textbf{Technologies:} C, Python (Numpy/Pandas/Matplotlib), Git, OpenMP, MPI
+\textbf{Technologies:} C, Python (Numpy/Pandas/Matplotlib), Git, OpenMP, MPI, djangorestframework, SQL
 }
 
 \job{2012--2015}{}
