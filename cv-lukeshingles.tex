@@ -25,130 +25,308 @@
 
 \newcommand{\highlight}[1]{\textbf{#1}}
 
+%----------------------------------------------------------------------------------------
+%	VERSIONS OF THE CV
+%----------------------------------------------------------------------------------------
+
+% This file gives two versions of the CV:
+% - The simulation version is the default. Build it from this file.
+% - The software version comes from cv-lukeshingles-software.tex. That file defines
+%   \cvsoftwareversion, and then it reads this file.
+% The two versions contain the same facts. Only the profile text and the order of the items are different.
+\newif\ifsoftware
+\ifdefined\cvsoftwareversion \softwaretrue \fi
+
+%----------------------------------------------------------------------------------------
+%	FACTS WITH ONE DEFINITION
+%----------------------------------------------------------------------------------------
+
+% The text uses each of these commands in more than one place. Change a number only here.
+\newcommand{\atlasaccounts}{3,000} % registered accounts of the ATLAS service, December 2026
+\newcommand{\atlasmau}{560} % monthly active users of the ATLAS service, December 2026
+% Earlier figures of the ATLAS service: more than 2,400 registered researchers and 360 monthly active users.
+% Earlier figures of the ATLAS service: more than 2,300 registered researchers and 330 monthly active users.
+\newcommand{\artisspeedup}{34.7x} % classic mode, the current version (December 2026) against the 2015 version, 960 cores
+% The figure for an earlier version was 8.6x, with the same baseline (the 2015 version). The code became faster after that.
+% Measure the speedup again after each large performance change.
+\newcommand{\artislines}{30,000} % approximate number of lines of C++ in ARTIS
+
+% The title of the three research positions.
+\newcommand{\postdoctitle}{Postdoctoral Researcher (Computational Scientist and Lead Developer)}
+% The earlier title: Postdoctoral Researcher (Computational Scientist / Lead Software Engineer)
+
+%----------------------------------------------------------------------------------------
+%	LAYOUT COMMANDS
+%----------------------------------------------------------------------------------------
+
+% These commands use no additional packages, because BasicTeX does not contain enumitem, needspace, or changepage.
+
+% Start a new page if less than #1 of vertical space remains on the page.
+\newcommand{\cvneedspace}[1]{\par\vskip 0pt plus #1\penalty-200\vskip 0pt plus -#1\relax}
+
+% A bullet list with small vertical spaces
+\newenvironment{cvitems}
+{\begin{list}{\textbullet}{\setlength{\leftmargin}{1.3em}\setlength{\labelwidth}{0.8em}\setlength{\labelsep}{0.5em}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}\setlength{\partopsep}{0pt}}}
+{\end{list}}
+
+% The width of the date column
+\newlength{\cvdatewidth}
+\setlength{\cvdatewidth}{2.3cm}
+
+% A block with an indent equal to the date column. LaTeX can break this block between pages.
+% The minipage in the \job command of structure.tex cannot break, and it left a header alone at the bottom of a page.
+\newenvironment{cvindent}
+{\begin{list}{}{\setlength{\leftmargin}{\cvdatewidth}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}}\item\relax}
+{\end{list}}
+
+% \cvjob{start date}{end date}{title}{organisation}{body}
+\newcommand{\cvjob}[5]{%
+\cvneedspace{5\baselineskip}%
+\noindent\begin{tabular}{@{}p{\cvdatewidth}@{}p{\dimexpr\textwidth-\cvdatewidth\relax}@{}}
+\textbf{#1} & \textbf{#3}\\
+\textbf{#2} & \textit{#4}
+\end{tabular}\par\nopagebreak
+\begin{cvindent}#5\end{cvindent}
+\vspace{2mm}}
+
+% \project{name}{URL}{short description}{body}
+\newcommand{\project}[4]{%
+\cvneedspace{4\baselineskip}%
+\noindent\textbf{\href{#2}{#1}}: #3\par\nopagebreak
+\begin{cvitems}#4\end{cvitems}
+\vspace{1mm}}
+
+% A list of skills with a label column
+\newenvironment{cvskills}
+{\begin{list}{}{\setlength{\leftmargin}{3.9cm}\setlength{\labelwidth}{3.7cm}\setlength{\labelsep}{0.2cm}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}}}
+{\end{list}}
+\newcommand{\skill}[2]{\item[\textbf{#1}\hfill] #2}
+
 \begin{document}
+
+% Let TeX stretch the spaces of a line when a long word with a hyphen cannot break. This prevents text in the margin.
+\emergencystretch=3em
 
 \title{Luke Shingles, PhD} % , BSc Hons, BInfoTech SoftEng QUT
 
-\parbox{0.5\textwidth}{ % First block
-\begin{tabbing} % Enables tabbing
-\hspace{2.3cm} \= \hspace{4cm} \= \kill % Spacing within the block
-{\bf Location} \> Belfast, Northern Ireland, UK\\
-{\bf Citizenship} \> Australia, Ireland\\
-{\bf Email} \> \href{mailto:luke.shingles@gmail.com}{luke.shingles@gmail.com}
-\end{tabbing}}
-\hfill % Horizontal space between the two blocks
-\parbox{0.5\textwidth}{ % Second block
-\begin{tabbing} % Enables tabbing
-\hspace{2.3cm} \= \hspace{4cm} \= \kill % Spacing within the block
-{\bf LinkedIn} \> \href{https://www.linkedin.com/in/lukeshingles}{linkedin.com/in/lukeshingles}\\
-{\bf GitHub} \> \href{https://github.com/lukeshingles}{github.com/lukeshingles}\\
-\end{tabbing}}
+%----------------------------------------------------------------------------------------
+%	CONTACT DETAILS
+%----------------------------------------------------------------------------------------
 
-\section{Summary}
-I build high-performance C++ systems for large-scale simulation, stochastic modelling, and optimisation. My work centres on developing parallel, performance-critical numerical code (ARTIS), along with Python tooling for data analysis, visualisation, and scalable data pipelines (artistools), plus specialised modelling components for complex physical processes.
+\noindent\begin{tabular}{@{}l@{\hspace{4mm}}l@{\hspace{8mm}}l@{\hspace{4mm}}l@{}}
+\textbf{Location} & Perth, WA (from 10 January 2027) & \textbf{LinkedIn} & \href{https://www.linkedin.com/in/lukeshingles}{linkedin.com/in/lukeshingles}\\
+\textbf{Work rights} & Australian and Irish citizen & \textbf{GitHub} & \href{https://github.com/lukeshingles}{github.com/lukeshingles}\\
+\textbf{Email} & \href{mailto:luke.shingles@gmail.com}{luke.shingles@gmail.com} & & \\
+% Add the telephone number here, in the two empty cells of the row above:
+% \textbf{Phone} & +61 ...
+\end{tabular}
 
-I focus on turning mathematically complex models into efficient, production-quality systems, with experience spanning HPC simulation, uncertainty modelling, and end-to-end workflows from compute to analysis and lightweight serving.
+% The earlier contact details:
+% {\bf Location} \> Belfast, Northern Ireland, UK\\
+% {\bf Citizenship} \> Australia, Ireland\\
 
-I have expertise in:
-\begin{itemize}
-  \item Leading development of numerically-intensive C++ code for complex stochastic simulations
-  \item Optimising performance of with multithread and multi-node parallelism
-  \item Statistics, differential equations, and linear algebra
-  \item Collaborative development with version control (Git), continuous integration, and automated testing
-  \item Mentoring and reviewing code from other developers to maintain high standards of code quality and performance
-  \item Developing tools to process and visualise large data sets to extract meaningful insights (Python with polars, pandas, and matplotlib)
-  \item Scientific research and publishing in peer-reviewed journals
-\end{itemize}
+%----------------------------------------------------------------------------------------
+%	PROFILE
+%----------------------------------------------------------------------------------------
+
+\section{Profile}
+
+\ifsoftware
+Software engineer and computational scientist with a background in Software Engineering, a PhD in astrophysics, and more than a decade of experience building scientific software for Linux and HPC environments. I build web services, data tools, and high-performance simulation code in Python and modern C++, with a strong track record of improving performance, raising engineering standards, and delivering software that is used in production.
+\else
+Computational scientist and software engineer with a PhD in astrophysics, a background in Software Engineering, and more than a decade of experience building simulation software for Linux and HPC environments. I specialise in modern C++ and Python for large-scale simulation, numerical modelling, and data analysis, with a strong track record of improving performance, raising engineering standards, and delivering research software that is used in production.
+\fi
+
+% The earlier profile:
+% Senior software engineer and computational scientist with a background in Software Engineering and more than a decade of experience building scientific software for Linux and HPC environments. I specialise in modern C++ and Python systems for large-scale simulation, numerical modelling, and data analysis, with a strong track record of improving performance, raising engineering standards, and delivering research software that is used in production.
+
+\newcommand{\profilehpc}{\item \textbf{High-performance computing:} Lead developer of ARTIS, a parallel C++ code for 3D Monte Carlo simulation. Delivered a \artisspeedup{} speedup in classic mode over the 2015 version.}
+\newcommand{\profileleadership}{\item \textbf{Technical leadership:} Led collaborative development, code review, testing practices, and mentoring for a research software team.}
+\newcommand{\profileproduct}{\item \textbf{Product engineering:} Built and operated the ATLAS Forced Photometry service, a public web service with \atlasmau{} monthly active users.}
+
+\begin{cvitems}
+\ifsoftware
+  \profileproduct
+  \profileleadership
+  \profilehpc
+\else
+  \profilehpc
+  \profileleadership
+  \profileproduct
+\fi
+\end{cvitems}
+
+% The earlier profile items that are now in the section "Technical Skills":
+%   \item{\textbf{Core technologies:} C++, Python, Rust, MPI, OpenMP, Git, CI/CD, automated testing.}
+%   \item{\textbf{Applied mathematics:} Strong foundation in stochastic modelling, statistics, differential equations, and linear algebra.}
 
 % I became the lead developer of the ARTIS radiative transfer code in 2015, adding new capabilities for modelling conditions in the nebular phase of Type Ia supernovae, including solvers for non-LTE excitation and ionisation balance and collisions with fast (non-thermal) electrons. These features have enabled published work on Type Ia supernovae by other researchers and will continue to be important for future application to kilonovae.
 
 % Since beginning a postdoctoral position at GSI in 2021, I have adapted the ARTIS code for kilonovae with a generalised treatment of radioactive alpha and beta decays and a time-dependent treatment of particle thermalisation. This work and the associated publication (Shingles et al. 2023) have brought ARTIS to a leading position for performing physically accurate multi-dimensional radiative transfer calculations for kilonovae. Together with my collaborators at GSI, QUB, and the HEAVYMETAL group, this leadership will soon extend to kilonova modelling at late times (beyond one week) as new atomic data enables us to apply our non-LTE capabilities to produce accurate nebular spectra for neutron-star merger models.
 
-% As well as adding new capabilities to the code, I have significantly improved the performance of the ARTIS code (8.6x faster than pre-2015 code on GSI Virgo cluster) and reviewed code from other contributors. My implementations of automated testing and continuous integration have allowed for rapid collaborative development of new features while minimising the risk of breaking existing functionality.
-
 % I have developed new open-source Python packages to handle common analysis and plotting tasks for ARTIS users (artistools), and to convert atomic data from various sources into the formats required by ARTIS (artisatomic).
 
-% I have a strong track record of obtaining scientific insights from computationally demanding theoretical work, having given many talks at professional conferences and institutes, and authoring well-cited articles in peer-reviewed journals. I have contributed as a co-investigator on successful research grants and HPC computing time proposals for international facilities, and been co-PI on two successful grants at the Jülich Supercomputing Centre (JSC).
+% I have a strong track record of obtaining scientific insights from computational results, having given many talks at professional conferences and institutes, and authoring well-cited articles in peer-reviewed journals. I have contributed as a co-investigator on successful research grants and HPC computing time proposals for international facilities, and been co-PI on two successful grants at the Jülich Supercomputing Centre (JSC).
 
 % Within the School of Mathematics and Physics, I have volunteered as a Postdoctoral Representatives and a member of the Athena SWAN committee for gender equality. In these roles, I have organised social events to build connections between people in different research clusters, organised career information days with invited speakers, and supported efforts to improve diversity in STEM careers.
 
-%I enjoy teaching and have chosen to gain experience tutoring and lecturing undergraduate physics, and co-supervised PhD, Master's, and Google Summer of Code students on a variety of projects in astrophysics and software development.\\
-%
+%----------------------------------------------------------------------------------------
+%	TECHNICAL SKILLS
+%----------------------------------------------------------------------------------------
 
+\section{Technical Skills}
 
+\newcommand{\skilllanguages}{\skill{Languages}{Modern C++ (C++23), Python, Rust, C, Fortran, SQL}}
+\newcommand{\skillhpc}{\skill{Parallel computing}{MPI, OpenMP, C++ standard parallelism (multicore and GPU), Linux HPC clusters}}
+\newcommand{\skillmaths}{\skill{Applied mathematics}{Monte Carlo simulation, stochastic modelling, statistics, differential equations, linear algebra}}
+\newcommand{\skillpython}{\skill{Python and data}{NumPy, Polars, pandas, Matplotlib, Rust extensions for Python (PyO3)}}
+\newcommand{\skillweb}{\skill{Web services}{Django REST Framework, React, MariaDB}}
+\newcommand{\skillpractice}{\skill{Engineering practice}{Git, code review, automated testing (pytest, regression tests), CI/CD (GitHub Actions), AI coding agents (Claude Code)}}
 
+\begin{cvskills}
+\ifsoftware
+  \skilllanguages
+  \skillpractice
+  \skillweb
+  \skillpython
+  \skillhpc
+  \skillmaths
+\else
+  \skilllanguages
+  \skillhpc
+  \skillmaths
+  \skillpython
+  \skillpractice
+  \skillweb
+\fi
+\end{cvskills}
 
-\section{Education and Employment}
+%----------------------------------------------------------------------------------------
+%	SELECTED PROJECTS
+%----------------------------------------------------------------------------------------
 
-\job
+\section{Selected Projects}
+
+\newcommand{\projectartis}{%
+\project{ARTIS}{https://github.com/artis-mcrt/artis}{parallel 3D Monte Carlo radiation transport code (C++, MPI, OpenMP)}{
+  \item Lead developer since 2015 of an open-source code with about \artislines{} lines of C++. It simulates the transport of radiation through the expanding debris of supernovae and neutron-star mergers, and research groups run it on HPC clusters.
+  \item Modernised the legacy codebase from C to modern C++ and delivered a \artisspeedup{} speedup in classic mode over the 2015 version on a 960-core cluster.
+  \item Added automated regression tests and continuous integration, which enabled rapid collaborative development while minimising the risk of breaking existing functionality.
+  \item Added build options that use C++ standard parallelism to run the code on multicore CPUs and GPUs.
+}}
+
+\newcommand{\projecttools}{%
+\project{artistools, artisatomic, and pynonthermal}{https://github.com/artis-mcrt/artistools}{open-source Python packages for simulation data}{
+  \item artistools: analysis and plots of the simulation output with Polars, pandas, and Matplotlib. Wrote a Rust extension that accelerates the file parsers.
+  \item \href{https://github.com/artis-mcrt/artisatomic}{artisatomic}: conversion of atomic data from many external sources into the input formats of ARTIS.
+  \item \href{https://github.com/artis-mcrt/pynonthermal}{pynonthermal}: rapid prototyping of energy distributions for fast (non-thermal) particles.
+}}
+
+\newcommand{\projectatlas}{%
+\project{ATLAS Forced Photometry service}{https://fallingstar-data.com/forcedphot/}{public web service for astronomical survey data}{
+  \item Designed, built, and operated a service that gives researchers access to measurements from the full history of the ATLAS sky survey. It has more than \atlasaccounts{} registered accounts and \atlasmau{} monthly active users.
+  \item Wrote the \href{https://github.com/lukeshingles/atlasserver}{open-source server}: a REST API in Python (Django REST Framework), a React front end, and a MariaDB database.
+  \item The \href{https://ui.adsabs.harvard.edu/abs/2021TNSAN...7....1S/abstract}{AstroNote that announced the service} (Shingles et al. 2021, Transient Name Server AstroNote, 7, 1) has 200 citations.
+}}
+
+\ifsoftware
+  \projectatlas
+  \projecttools
+  \projectartis
+\else
+  \projectartis
+  \projecttools
+  \projectatlas
+\fi
+
+%----------------------------------------------------------------------------------------
+%	EXPERIENCE
+%----------------------------------------------------------------------------------------
+
+\section{Experience}
+
+\cvjob
 {Jan 2026--}{}
-{Postdoctoral Researcher}
-{}
+{\postdoctitle}
 {Queen's University Belfast, Northern Ireland}
-{\begin{itemize-noindent}
-\item{Improving the ARTIS code for modelling late-time kilonova spectra with non-LTE capabilities}
-\end{itemize-noindent}
-\textbf{Technologies:} C++, Python (Numpy/Polars/Pandas/Matplotlib), Rust, Git, OpenMP, MPI
+{\begin{cvitems}
+\item Lead the development of the ARTIS simulation code and review the code of other contributors.
+\item Adopted Claude Code, an AI coding agent, in June 2026 to increase development velocity and catch bugs.
+\item Extend ARTIS to simulate the late-time light from neutron-star mergers. Equilibrium approximations fail there, so the code solves the rate equations in each grid cell.
+% The earlier text: \item Extend ARTIS to model the late-time spectra of kilonovae (the explosions from neutron-star mergers) with non-LTE physics, which removes the assumption of local thermodynamic equilibrium.
+\end{cvitems}
+\textbf{Technologies:} C++, Python (NumPy, Polars, pandas, Matplotlib), Rust, Git, OpenMP, MPI
 }
 
-\job
+\cvjob
 {Oct 2021--}{Dec 2025}
-{Postdoctoral Researcher}
-{}
-{GSI Helmholzzentrum für Schwerionenforschung, Darmstadt, Germany (remote)}
-{\begin{itemize-noindent}
-\item{Adapted ARTIS for kilonova modelling with relativistic corrections, time-dependent particle thermalisation, and generalised radioactive decay handling.}
-\item{Published refereed papers on radiative transfer, including a first-author paper in Astrophysical Journal Letters.}
-\item{Created the pynonthermal package for rapid prototyping of non-thermal particle distributions.}
-\item{Co-PI on two successful proposals for computing time on the JUWELS cluster at Juelich Supercomputing Centre (JSC).}
-\item{Modernised a large C++ simulation codebase (ARTIS), and delivered an 8.6x performance improvement on a 960 core HPC cluster.}
-\item{Trained other researchers in best practices for collaborative software development and testing.}
-\end{itemize-noindent}
-\textbf{Technologies:} C++, Python (Numpy/Polars/Pandas/Matplotlib), Rust, Git, OpenMP, MPI
+{\postdoctitle}
+{GSI Helmholtzzentrum für Schwerionenforschung, Darmstadt, Germany (remote)}
+{\begin{cvitems}
+\item Adapted ARTIS for neutron-star mergers, a new class of problem: added relativistic corrections, a time-dependent model of the energy that fast particles deposit, and a general treatment of radioactive decays.
+% The earlier text: \item Adapted ARTIS for kilonova modelling, including relativistic corrections, time-dependent particle thermalisation, and generalised radioactive decay handling.
+\item Modernised the ARTIS C++ codebase and increased its performance on a 960-core HPC cluster.
+% The earlier text of this item gave the speedup of an earlier version. The figure for the current version is \artisspeedup:
+% \item{Modernised the ARTIS C++ codebase and delivered an 8.6x performance improvement on a 960-core HPC cluster.}
+% An earlier text gave the baseline for that figure: 8.6x faster than pre-2015 code on GSI Virgo cluster.
+\item Developed the pynonthermal Python package for rapid prototyping of calculations for the energy distribution of fast (non-thermal) particles.
+% The earlier text: \item Developed the pynonthermal package for rapid prototyping of non-thermal particle distributions.
+\item Published refereed work on radiation transport simulations, including a \href{https://ui.adsabs.harvard.edu/abs/2023ApJ...954L..41S/abstract}{first-author paper} in \textit{Astrophysical Journal Letters} (Shingles et al. 2023, ApJL, 954, L41).
+\item Co-led two successful proposals for compute time on the JUWELS supercomputer at Jülich Supercomputing Centre, Germany.
+\item Trained collaborators in testing and collaborative software development practices.
+\end{cvitems}
+\textbf{Technologies:} C++, Python (NumPy, Polars, pandas, Matplotlib), Rust, Git, OpenMP, MPI
 }
 
-\job
+\cvjob
 {Aug 2015--}{Sept 2021}
-{Postdoctoral Researcher}
-{}
+{\postdoctitle}
 {Queen's University Belfast, Northern Ireland}
-{\begin{itemize-noindent}
-\item{Became the lead developer on the ARTIS radiative transfer code, adding non-LTE capabilities (non-thermal ionisation/exciation, arbitrary radiation field model, statistical balance population solver)}
-\item{Created new open-source tools for analysis/visualisation of output data (artistools) and conversion of external atomic data formats (artisatomic).}
-\item{Published two first-author refereed papers, presented at international conferences, and contributed publications, grant applications, and computing-time proposals.}
-\item{Supervised Masters and PhD student research projects.}
-\item{Volunteered as the Postdoctoral Representative for the School of Mathematics \& Physics and member of the ATHENA SWAN committee for gender equality.}
-\item{Built the \href{https://fallingstar-data.com/forcedphot/}{ATLAS Forced Photometry service}, which has over 2,300 registered users and 330 monthly active users.}
-\end{itemize-noindent}
-\textbf{Technologies:} C, Python (Numpy/Pandas/Matplotlib), Git, OpenMP, MPI, djangorestframework, SQL
+{\begin{cvitems}
+\item Became lead developer of the ARTIS simulation code and added major new physics models: a solver for the rate equations that set the state of the gas in each grid cell, the effects of fast (non-thermal) particles on the gas, and a general model of the radiation field.
+% The earlier text: \item Became lead developer of the ARTIS radiative transfer code and added major non-LTE capabilities, including non-thermal ionisation and excitation, arbitrary radiation-field modelling, and a statistical-balance population solver.
+\item Built open-source analysis and data-conversion tools for ARTIS users, including artistools and artisatomic.
+\item Built the \href{https://fallingstar-data.com/forcedphot/}{ATLAS Forced Photometry service} (see Selected Projects).
+\item Published two first-author refereed papers, presented at international conferences, and contributed to collaborative publications, grant applications, and HPC proposals.
+\item Supervised Master's and PhD student research projects.
+\item Served as Postdoctoral Representative for the School of Mathematics \& Physics and on the Athena SWAN committee.
+\end{cvitems}
+\textbf{Technologies:} C, Python (NumPy, pandas, Matplotlib), Git, OpenMP, MPI, Django REST Framework, SQL
 }
 
-\job{2012--2015}{}
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+
+\section{Education}
+
+\cvjob{2012--2015}{}
 {Doctor of Philosophy (Astrophysics)}
-{}{Australian National University}
+{Australian National University}
 {
-\href{https://openresearch-repository.anu.edu.au/handle/1885/16507}{Thesis: Neutron-Capture Nucleosynthesis and the Chemical Evolution of Globular Clusters}\\
-Primary Supervisor: Dr. Amanda Karakas
+% \href{https://openresearch-repository.anu.edu.au/handle/1885/16507}{Thesis: Neutron-Capture Nucleosynthesis and the Chemical Evolution of Globular Clusters}\\
+% Primary Supervisor: Dr. Amanda Karakas
 % Advisors: David Yong, Gary Da Costa, John Lattanzio (Monash), Richard Stancliffe (Bonn)\\
-\begin{itemize-noindent}
-  \item Computed numerical simulations of low-mass stars on Linux-based high-performance compute clusters (NCI Raijin system).
-  \item Developed Fortran+OpenMP code to model chemical evolution in galaxies by numerically solving a system of differential equations.
-  \item Published three first-author papers in peer-reviewed journals with insights into the evolution of low-mass stars and the origins of chemical elements in the universe.
-  \item Teaching assistant for courses on first-year physics, third-year astrophysics, and online courses on cosmology and exoplanets.
-\end{itemize-noindent}
+\begin{cvitems}
+  \item Ran numerical simulations of low-mass stars on Linux-based HPC systems, including the NCI Raijin cluster.
+  \item Developed Fortran and OpenMP software to model galactic chemical evolution by solving differential equations.
+  % The earlier text: by solving coupled differential equations.
+  \item Published three first-author papers in peer-reviewed journals.
+  \item Teaching assistant for first-year physics, third-year astrophysics, and online courses on cosmology and exoplanets.
+\end{cvitems}
 \textbf{Technologies:} Fortran, OpenMP, Git, Python (Matplotlib), Mathematica
 }
 
-\job{2008--2011}{}
+\cvjob{2008--2011}{}
 {Bachelor of Science with Honours (First Class)}
-{}{Australian National University}
+{Australian National University}
 {
-Honours Thesis: The Sulfur Anomaly in Planetary Nebulae and Post-AGB Stars\\
+Majors: Astronomy \& Astrophysics, Theoretical Physics, Mathematics
+% Honours Thesis: The Sulfur Anomaly in Planetary Nebulae and Post-AGB Stars\\
 % Department: Research School of Astronomy \& Astrophysics\\
 % Honours Supervisor: Amanda Karakas\\
-Honours grade: 86\% (First Class)\\
-Majors: Astronomy \& Astrophysics, Theoretical Physics, Mathematics\\
-Course grade average: 80\% (High Distinction)
+% Honours grade: 86\% (First Class)\\
+% Course grade average: 80\% (High Distinction)
 % Selected results:
 % \begin{tabbing}\hspace{5pt} \= \hspace{9cm} \= \kill
 % \>\+\textit{Games, Graphs, and Machines} \> 85\% High Distinction\\
@@ -160,9 +338,9 @@ Course grade average: 80\% (High Distinction)
 % \end{tabbing}
 }
 
-\job{2003-2007}{}
+\cvjob{2003--2007}{}
 {Bachelor of Information Technology}
-{}{Queensland University of Technology}
+{Queensland University of Technology}
 {
 Major: Software Engineering
 }
@@ -243,16 +421,32 @@ Major: Software Engineering
 %   Reader, Centre for Astrophysics Research\\
 %   Queen's University Belfast, UK\\
 %   s.sim@qub.ac.uk
-%
 
-\section*{Highlighted Publications}
-As of March 29, 2026, I am the author of 43 refereed articles with 5,941 citations and an h-index of 21 (\href{https://ui.adsabs.harvard.edu/search/q=author%3A%22Shingles%2C%20Luke%22&sort=citation_count%20desc%2C%20bibcode%20desc&p_=0}{NASA ADS author search}). I have published 6 first-author refereed articles, which have 193 citations. My AstroNote for the ATLAS Forced Photometry Service (not peer-reviewed) has 196 citations. With non-refereeed articles included, my total citation count is 6,453 and my h-index is 22.
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS AND PRESENTATIONS
+%----------------------------------------------------------------------------------------
 
-\begin{itemize-noindent}
+\section{Publications and Presentations}
 
-\input{publicationlist.tex}
+\noindent 44 refereed articles, including 6 first-author articles, with more than 6,000 citations and an \mbox{h-index} of 21 (\href{https://ui.adsabs.harvard.edu/search/q=author\%3A\%22Shingles\%2C\%20Luke\%22&sort=citation_count\%20desc\%2C\%20bibcode\%20desc&p_=0}{NASA ADS author search}, May 2026). More than 20 talks at international conferences and research institutes, including a plenary talk and two invited talks. A list of selected publications is available on request.
 
-\end{itemize-noindent}
+% The earlier section, with the full citation counts:
+% \section*{Selected Open Source Projects \& Publications}
+% As of May 28, 2026: 44 refereed articles, 6,084 citations, and an h-index of 21 (\href{https://ui.adsabs.harvard.edu/search/q=author%3A%22Shingles%2C%20Luke%22&sort=citation_count%20desc%2C%20bibcode%20desc&p_=0}{NASA ADS author search}). This includes 6 first-author refereed articles with 201 citations. My \href{https://ui.adsabs.harvard.edu/abs/2021TNSAN...7....1S/abstract}{AstroNote for the ATLAS Forced Photometry Service} has 200 citations. Including non-refereed articles, the total is 6,538 citations with an h-index of 22.
+
+% \begin{itemize-noindent}
+
+% \input{publicationlist.tex}
+
+% \end{itemize-noindent}
+
+%----------------------------------------------------------------------------------------
+%	REFEREES
+%----------------------------------------------------------------------------------------
+
+\section{Referees}
+
+\noindent Available on request.
 
 %----------------------------------------------------------------------------------------
 %	REFEREE SECTION
