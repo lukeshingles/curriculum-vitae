@@ -1,5 +1,12 @@
 #!/usr/bin/env zsh
 
+# Make the PDF files reproducible. The same sources then give the same bytes in each PDF file,
+# and the pre-commit hook that runs this script does not see a modified file.
+# The date in each PDF file is the time of the last change to one of the source files of the CV.
+zmodload -F zsh/stat b:zstat
+newest_source=((cv-lukeshingles|cv-lukeshingles-software|structure).tex(om[1]))
+export SOURCE_DATE_EPOCH=$(zstat +mtime -- $newest_source)
+
 # The simulation version (the default version)
 latexmk -xelatex cv-lukeshingles
 # The software version, from the same source
